@@ -1,0 +1,16 @@
+{
+  "name": "The Mending Hour",
+  "short_name": "The Mending Hour",
+  "description": "A quiet game about repairing old things.",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "background_color": "#14191f",
+  "theme_color": "#14191f",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

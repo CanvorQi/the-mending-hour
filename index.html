@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>The Mending Hour</title>
+<meta name="description" content="A quiet game about repairing old things, and deciding which marks to leave.">
+<meta name="theme-color" content="#14191f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="view" aria-label="The workbench"></canvas>
+<div id="ring" hidden></div>
+
+<div id="work" hidden>
+  <header>
+    <div><h2 id="item"></h2><div class="bar"><i id="progress"></i></div></div>
+    <button id="mark" hidden></button>
+    <button id="pause" aria-label="Pause">II</button>
+  </header>
+  <nav id="parts" aria-label="Parts"></nav>
+  <footer>
+    <p id="hint" role="status"></p>
+    <div id="paints" hidden></div>
+    <div class="row">
+      <div id="tools"></div>
+      <div id="sizes" aria-label="Tool size"></div>
+      <button id="action" hidden></button>
+    </div>
+  </footer>
+</div>
+
+<div id="sheet" hidden></div>
+<canvas id="intro"></canvas>
+<p id="error" hidden>The Mending Hour needs WebGL2. Please update your browser or turn on hardware acceleration.</p>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

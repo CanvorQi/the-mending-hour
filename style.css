@@ -1,0 +1,91 @@
+:root { --night: #14191f; --wood: #2c211c; --lamp: #f0b45c; --paper: #eadcbd; --ink: #2d2320; --line: #6d5540; }
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html, body {
+  height: 100%; overflow: hidden; overscroll-behavior: none; background: var(--night); color: var(--paper);
+  font: 15px/1.4 "Trebuchet MS", "Segoe UI", sans-serif;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+}
+#view, #intro { position: fixed; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+#error { position: fixed; inset: 40% 24px auto; text-align: center; }
+#ring { position: fixed; border: 2px solid var(--paper); border-radius: 50%; opacity: .55; pointer-events: none; transform: translate(-50%, -50%); }
+
+button {
+  font: inherit; color: var(--paper); background: rgba(44, 33, 28, .88); border: 2px solid var(--line); border-radius: 4px;
+  min-height: 44px; padding: 8px 14px; cursor: pointer; touch-action: manipulation;
+}
+button:hover { border-color: var(--lamp); }
+button:focus-visible { outline: 3px solid var(--lamp); outline-offset: 2px; }
+button.on { background: var(--lamp); border-color: var(--lamp); color: var(--ink); }
+button.main { background: var(--lamp); border-color: var(--lamp); color: var(--ink); font-weight: bold; }
+
+#work { pointer-events: none; }
+#work button { pointer-events: auto; }
+header { position: fixed; top: max(12px, env(safe-area-inset-top)); left: 16px; right: 16px; display: flex; gap: 10px; align-items: flex-start; }
+header > div { flex: 1; }
+h2 { font: 22px/1.2 Georgia, serif; text-shadow: 0 2px 0 var(--night); }
+.bar { width: 170px; height: 8px; margin-top: 6px; border: 2px solid var(--line); background: var(--night); }
+.bar i { display: block; height: 100%; background: var(--lamp); width: 0; }
+#parts { position: fixed; top: 84px; left: 16px; display: flex; flex-direction: column; gap: 5px; }
+#parts button { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 3px 10px; text-align: left; font-size: 14px; }
+#parts button::before { content: ""; width: 10px; height: 10px; flex: none; border: 2px solid currentColor; background: linear-gradient(currentColor, currentColor) bottom / 100% var(--done, 0%) no-repeat; }
+#parts button.clean::before { background: #7fc5a0; border-color: #7fc5a0; }
+#parts button.off { border-style: dashed; }
+#hint { max-width: min(560px, 90vw); text-align: center; padding: 5px 14px; border-radius: 4px; background: rgba(20, 25, 31, .82); }
+#hint:empty { display: none; }
+footer { position: fixed; left: 0; right: 0; bottom: max(14px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.row, #tools, #sizes, #paints { display: flex; gap: 6px; align-items: stretch; justify-content: center; }
+.row { gap: 16px; }
+#tools button { min-width: 96px; }
+#tools small { display: block; font-size: 11px; opacity: .7; }
+#sizes button { width: 44px; padding: 0; display: grid; place-items: center; }
+#sizes i { display: block; border-radius: 50%; background: currentColor; }
+#paints button { width: 44px; padding: 0; }
+#paints button.on { outline: 3px solid var(--paper); }
+#paints .wide { width: auto; padding: 0 12px; }
+
+#sheet { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(12, 14, 18, .5); overflow: auto; }
+#sheet.title { background: linear-gradient(90deg, rgba(12, 14, 18, .82), rgba(12, 14, 18, .1) 70%); place-items: center start; padding-left: max(24px, 8vw); }
+.card { max-width: 540px; width: 100%; padding: 28px 32px; background: var(--paper); color: var(--ink); border-radius: 3px; box-shadow: 0 10px 0 rgba(0, 0, 0, .3); font: 18px/1.55 Georgia, serif; }
+.card.wide { max-width: 760px; }
+.card h1 { font-size: 27px; line-height: 1.2; margin-bottom: 12px; }
+.card p { margin-bottom: 12px; }
+.card .from { font-style: italic; }
+.card .gift { border-top: 2px solid #c9b58d; padding-top: 12px; }
+.card button { font-family: "Trebuchet MS", "Segoe UI", sans-serif; font-size: 16px; }
+.buttons { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.plain { max-width: 400px; }
+.plain h1 { font: 58px/1 Georgia, serif; margin-bottom: 14px; text-shadow: 0 4px 0 var(--night); }
+.plain p { font: 18px/1.5 Georgia, serif; margin-bottom: 26px; }
+.plain .buttons { flex-direction: column; align-items: flex-start; }
+.plain .buttons button { min-width: 220px; text-align: left; }
+.plain small { display: block; margin-top: 28px; opacity: .65; }
+.setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 5px 0; }
+.setting span:last-child { display: flex; align-items: center; gap: 8px; }
+.setting b { min-width: 72px; text-align: center; }
+.compare { position: relative; margin: 4px 0 6px; touch-action: none; cursor: ew-resize; }
+.compare img { display: block; width: 100%; image-rendering: pixelated; pointer-events: none; }
+.compare img + img { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--cut, 50%)) 0 0); }
+.compare::after { content: ""; position: absolute; top: 0; bottom: 0; left: var(--cut, 50%); width: 4px; margin-left: -2px; background: var(--lamp); }
+input[type=range] { width: 100%; accent-color: #a8641f; height: 32px; }
+
+@media (max-width: 760px) {
+  #parts { top: 78px; left: 10px; right: 10px; flex-direction: row; overflow-x: auto; pointer-events: auto; touch-action: pan-x; }
+  #parts button { flex: none; }
+  .row { flex-wrap: wrap; gap: 8px; }
+  #tools button { min-width: 0; padding: 6px 10px; }
+  #tools small { display: none; }
+  #paints { flex-wrap: wrap; padding: 0 8px; }
+  #paints button { width: 38px; min-height: 38px; }
+  .card { padding: 20px; font-size: 16px; }
+  .plain h1 { font-size: 44px; }
+}
+@media (max-height: 520px) {
+  #parts { top: 64px; bottom: 8px; left: 10px; gap: 3px; right: auto; flex-direction: column; overflow-y: auto; touch-action: pan-y; pointer-events: auto; }
+  #parts button { min-height: 30px; font-size: 13px; flex: none; }
+  footer { left: 150px; gap: 5px; }
+  .row { gap: 8px; flex-wrap: nowrap; }
+  #tools button { min-width: 0; padding: 6px 10px; }
+  #tools small { display: none; }
+  #sheet { place-items: start center; }
+}
